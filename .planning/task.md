@@ -34,3 +34,8 @@
 - [x] Executar build do Storybook (`npm run build-storybook`)
 - [x] Testar responsividade Mobile-First
 - [x] Limpeza de código e revisão final
+
+## 🤖 Fase 6: Automação & CI/CD
+- [x] Configurar pipeline do GitHub Actions (`.github/workflows/ci.yml`)
+- [x] Automatizar checagem de Linting (`eslint`), Testes Unitários (`vitest`) e Build (`vite`)
+- [x] Integrar Continuous Deployment com Netlify (Deploy automático na branch `main`)

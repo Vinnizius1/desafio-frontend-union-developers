@@ -16,23 +16,29 @@ const meta: Meta<typeof Pagination> = {
 export default meta;
 type Story = StoryObj<typeof Pagination>;
 
+const DefaultPaginationWrapper = () => {
+  const [page, setPage] = useState(1);
+  return <Pagination currentPage={page} totalPages={5} onPageChange={setPage} />;
+};
+
 export const Default: Story = {
-  render: () => {
-    const [page, setPage] = useState(1);
-    return <Pagination currentPage={page} totalPages={5} onPageChange={setPage} />;
-  },
+  render: () => <DefaultPaginationWrapper />,
+};
+
+const MiddlePagePaginationWrapper = () => {
+  const [page, setPage] = useState(3);
+  return <Pagination currentPage={page} totalPages={5} onPageChange={setPage} />;
 };
 
 export const MiddlePage: Story = {
-  render: () => {
-    const [page, setPage] = useState(3);
-    return <Pagination currentPage={page} totalPages={5} onPageChange={setPage} />;
-  },
+  render: () => <MiddlePagePaginationWrapper />,
+};
+
+const LastPagePaginationWrapper = () => {
+  const [page, setPage] = useState(5);
+  return <Pagination currentPage={page} totalPages={5} onPageChange={setPage} />;
 };
 
 export const LastPage: Story = {
-  render: () => {
-    const [page, setPage] = useState(5);
-    return <Pagination currentPage={page} totalPages={5} onPageChange={setPage} />;
-  },
+  render: () => <LastPagePaginationWrapper />,
 };

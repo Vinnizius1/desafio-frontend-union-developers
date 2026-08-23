@@ -30,18 +30,20 @@ export const WithLabel: Story = {
   },
 };
 
+const WithValueWrapper = () => {
+  const [val, setVal] = useState('Ana Silva');
+  return (
+    <Input
+      value={val}
+      onChange={(e) => setVal(e.target.value)}
+      onClear={() => setVal('')}
+      placeholder="Buscar..."
+    />
+  );
+};
+
 export const WithValue: Story = {
-  render: () => {
-    const [val, setVal] = useState('Ana Silva');
-    return (
-      <Input
-        value={val}
-        onChange={(e) => setVal(e.target.value)}
-        onClear={() => setVal('')}
-        placeholder="Buscar..."
-      />
-    );
-  },
+  render: () => <WithValueWrapper />,
 };
 
 export const WithError: Story = {
