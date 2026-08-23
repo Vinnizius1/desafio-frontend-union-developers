@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useDebounce } from '../useDebounce';
+import { useDebounce } from './useDebounce';
 
 describe('useDebounce custom hook (TDD)', () => {
   beforeEach(() => {
