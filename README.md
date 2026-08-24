@@ -46,7 +46,7 @@
 * **Gerenciamento de Estado de Servidor:** TanStack Query (React Query v5+)
 * **Roteamento:** React Router DOM v7
 * **Animações:** Motion (Framer Motion v12+)
-* **Documentação de Componentes:** Storybook v10+
+* **Documentação de Componentes:** Storybook (v8.6 LTS — CSF 3.0)
 * **Testes Automatizados:** Vitest + React Testing Library (RTL) (57 testes 100% aprovados)
 * **API Externa:** RandomUser API (`randomuser.me`)
 
