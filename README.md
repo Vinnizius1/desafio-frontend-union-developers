@@ -1,6 +1,7 @@
 # 🚀 Desafio Técnico Frontend — Union Developers
 
-> Aplicação web moderna desenvolvida como solução para o **[Desafio Técnico Frontend — Union Developers](https://github.com/union-developers-group/teste-frontend)** para listagem, busca instantânea e navegação paginada de usuários consumindo a API `randomuser.me`. Construída com foco em **Clean Code**, **Mobile-First**, **Acessibilidade (a11y)**, **TanStack Query v5**, **Dual View Mode (Cards & Data Table)** e suíte de 57 testes automatizados com **Vitest + RTL (TDD)**.
+> Aplicação web moderna desenvolvida como solução para o **[Desafio Técnico Frontend — Union Developers](https://github.com/union-developers-group/teste-frontend)** para listagem, busca instantânea e navegação paginada de usuários consumindo a API `randomuser.me`.  
+> Construída com foco em **Clean Code**, **Mobile-First**, **Acessibilidade (a11y)**, **TanStack Query v5**, **Dual View Mode (Cards & Data Table)** e suíte de 57 testes automatizados com **Vitest + RTL (TDD)**.
 
 ---
 
