@@ -14,28 +14,34 @@ Aplicação web desenvolvida em **React 19 + TypeScript + Vite** para listagem, 
 
 ---
 
-## 🏗️ Arquitetura do Projeto
+## 🏗️ Arquitetura Real do Projeto
 
 ```
 src/
-├── assets/          # Ícones e logos
-├── components/      # Componentes reutilizáveis isolados com SCSS Modules e Storybook
+├── assets/          # Ícones vetoriais SVG
+├── components/      # 9 componentes isolados com SCSS Modules, RTL e Storybook
 │   ├── Button/
-│   │   ├── Button.tsx
-│   │   ├── Button.module.scss
-│   │   ├── Button.stories.tsx
-│   │   └── Button.test.tsx
+│   ├── Header/
 │   ├── Input/
-│   ├── UserCard/
 │   ├── Pagination/
-│   └── Header/
-├── hooks/           # Custom Hooks (useUsers, useDebounce, useUserFilter)
-├── pages/           # Páginas principais (Home/UserList, UserDetails)
-├── routes/          # Configuração do React Router v7
-├── services/        # Cliente API randomuser.me + TanStack Query
-├── styles/          # Tokens SCSS (_variables.scss, _mixins.scss, _reset.scss)
-├── types/           # Tipagens TypeScript (User, RandomUserResponse, FilterState)
-└── utils/           # Funções utilitárias (filterUsers, formatAge, calculatePagination)
+│   ├── UserCard/
+│   ├── UserModal/
+│   ├── UserTable/
+│   ├── UserTabs/
+│   └── ViewToggle/
+├── hooks/           # Custom Hooks modulares
+│   ├── useDebounce.ts / useDebounce.test.ts
+│   ├── useUserParams.ts / useUserParams.test.tsx
+│   └── useUsersQuery.ts / useUsersQuery.test.tsx
+├── pages/           # Páginas principais
+│   ├── Home/ (Home.tsx, Home.module.scss, Home.test.tsx)
+│   └── UserDetails/ (UserDetails.tsx, UserDetails.module.scss, UserDetails.test.tsx)
+├── services/        # Cliente HTTP randomuser.me (userService.ts, userService.test.ts)
+├── styles/          # Design Tokens globais (_variables.scss, _mixins.scss, _reset.scss)
+├── types/           # Contratos TypeScript (user.ts)
+├── utils/           # Funções utilitárias testadas via TDD (filterUsers, pagination)
+├── App.tsx          # Roteamento central com React Router v7 + QueryClientProvider
+└── main.tsx         # Ponto de montagem no DOM
 ```
 
 ---
