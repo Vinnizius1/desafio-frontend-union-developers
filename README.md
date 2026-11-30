@@ -1,7 +1,7 @@
 # 🚀 Desafio Técnico Frontend — Union Developers
 
 > Aplicação web moderna desenvolvida como solução para o **[Desafio Técnico Frontend — Union Developers](https://github.com/union-developers-group/teste-frontend)** para listagem, busca instantânea e navegação paginada de usuários consumindo a API `randomuser.me`.  
-> Construída com foco em **Clean Code**, **Mobile-First**, **Acessibilidade (a11y)**, **TanStack Query v5**, **Dual View Mode (Cards & Data Table)** e suíte de 57 testes automatizados com **Vitest + RTL (TDD)**.
+> Construída com **React 19**, **TypeScript**, **SCSS Modules (Mobile-First)**, **Acessibilidade (a11y)**, **TanStack Query v5**, **Dual View Mode (Cards & Data Table)**, **CI no GitHub Actions** e **57 testes automatizados (Vitest + RTL)**.
 
 ---
 
@@ -23,10 +23,10 @@
 
 ## 💡 O que este projeto resolve?
 
-* 🔍 **Busca & Filtragem Instantânea:** Filtre usuários por primeiro nome, sobrenome, gênero e idade com **Debounce de digitação**, reduzindo requisições desnecessárias.
-* 🔗 **Sincronização Total de Estado na URL:** A página atual, filtros de busca/gênero, modo de visualização (`?view=table`) e o **Modal de Usuário (`?user=email`)** são refletidos na URL com suporte a *Deep Linking* e navegação pelo histórico (*Browser Back Button*).
-* 📊 **Alternância de Visualização (Dual View Mode):** Escolha entre a visualização moderna em **Grid de Cards** com animações a 60fps via Framer Motion ou a **Tabela de Dados (Data Table)** semântica padrão WAI-ARIA (`<th scope="col">`).
-* ⚡ **Cache & Estado de Servidor:** Gerenciamento com **TanStack Query v5**, garantindo refetch automático, cache em memória e tratamento elegante de estados de *Loading*, *Error* e *Empty*.
+* 🔍 **Busca & Filtragem Instantânea em Memória:** Filtragem em tempo real por primeiro nome, sobrenome e gênero sobre o lote cacheado, apoiada por funções puras desacopladas (`filterUsers`, com suporte também a faixas de idade) e utilitário `useDebounce` testado isoladamente.
+* 🔗 **Estado Sincronizado na URL (*URL as Single Source of Truth*):** Página atual, busca, filtro de gênero, modo de visualização (`?view=table`), **Modal de Usuário (`?user=email`)** no Grid e rota dedicada de perfil (`/user/:email`) na Tabela operam com *Deep Linking* e navegação nativa pelo histórico do navegador.
+* 📊 **Alternância de Visualização (Dual View Mode):** Escolha entre **Grid de Cards** com transições via Motion ou **Tabela de Dados (Data Table)** semântica padrão WAI-ARIA (`<th scope="col">`) navegável por teclado.
+* ⚡ **Cache & Estado de Servidor:** Gerenciamento com **TanStack Query v5** (`staleTime`, `keepPreviousData`), evitando requisições redundantes na troca de páginas/rotas e tratando estados de *Skeleton Loading*, *Error* e *Empty*.
 * 🎨 **Design System Fidelizado:** Estilização desenvolvida em **SCSS Modules (BEM)** com **Design Tokens** extraídos diretamente do Figma via MCP.
 
 ---
@@ -47,43 +47,56 @@
 * **Roteamento:** React Router DOM v7
 * **Animações:** Motion (Framer Motion v12+)
 * **Documentação de Componentes:** Storybook (v8.6 LTS — CSF 3.0)
-* **Testes Automatizados:** Vitest + React Testing Library (RTL) (57 testes 100% aprovados)
-* **API Externa:** RandomUser API (`randomuser.me`)
+* **Testes Automatizados:** Vitest + React Testing Library (RTL) — 57 testes em 17 suítes cobrindo utilitários, cliente HTTP, hooks e componentes
+* **Integração Contínua (CI):** GitHub Actions (Node.js 22 — `npm ci`, ESLint, Vitest e Build de produção)
+* **API Externa:** RandomUser API (`randomuser.me` com `seed` determinística)
 
 ---
 
 ## 🏗️ Estrutura do Projeto
 
 ```text
-src/
-├── assets/          # SVGs, ícones, prints e demonstrações
-├── components/      # Componentes isolados com SCSS Modules, Storybook e Testes RTL
-│   ├── Button/
-│   ├── Input/
-│   ├── UserCard/
-│   ├── UserTable/
-│   ├── UserTabs/
-│   ├── ViewToggle/
-│   ├── UserModal/
-│   ├── Pagination/
-│   └── Header/
-├── hooks/           # Custom Hooks (useUsersQuery, useUserParams, useDebounce)
-├── pages/           # Páginas principais (Home, UserDetails)
-├── services/        # Cliente HTTP e integração com TanStack Query
-├── styles/          # Tokens SCSS (_variables.scss, _mixins.scss, _reset.scss)
-├── types/           # Tipagens estritas em TypeScript (User, Filters, API Responses)
-└── utils/           # Funções puras testadas via TDD (filterUsers, calculatePagination)
+teste_frontend/
+├── .github/workflows/
+│   └── ci.yml               # Pipeline de CI (Node 22): instalação limpa, lint, testes e build
+├── .storybook/              # Configuração global do Storybook 8.6 (main.ts, preview.tsx)
+├── public/                  # Ativos estáticos públicos
+├── src/
+│   ├── assets/              # Ícones SVG e demonstrações visuais da aplicação (GIFs)
+│   ├── components/          # Componentes isolados (TSX + SCSS Modules + Stories + Testes RTL)
+│   │   ├── Button/
+│   │   ├── Header/
+│   │   ├── Input/
+│   │   ├── Pagination/
+│   │   ├── UserCard/
+│   │   ├── UserModal/
+│   │   ├── UserTable/
+│   │   ├── UserTabs/
+│   │   └── ViewToggle/
+│   ├── hooks/               # Custom Hooks (useUsersQuery, useUserParams, useDebounce)
+│   ├── pages/               # Páginas de rota: Home ("/") e UserDetails ("/user/:email")
+│   ├── services/            # Cliente HTTP agnóstico com fetch nativo (userService.ts)
+│   ├── styles/              # Design Tokens e base SCSS (_variables, _mixins, _reset, main.scss)
+│   ├── types/               # Contratos TypeScript da API e estados de filtro (user.ts)
+│   ├── utils/               # Funções puras desenvolvidas via TDD (filterUsers.ts, pagination.ts)
+│   ├── App.tsx              # Providers globais (QueryClientProvider) e roteamento (React Router)
+│   ├── main.tsx             # Ponto de entrada da aplicação (React 19 + estilos globais)
+│   └── setupTests.ts        # Setup global do ambiente de testes (Vitest + Testing Library)
+├── index.html               # Documento HTML raiz servido pelo Vite
+├── package.json             # Scripts de automação e dependências do projeto
+├── tsconfig.json            # Configuração do compilador TypeScript
+└── vite.config.ts           # Configuração unificada do Bundler (Vite 6) e Test Runner (Vitest)
 ```
 
 ---
 
-## 🧪 Estratégia de Testes & TDD
+## 🧪 Qualidade, Testes Automatizados & CI
 
-O desenvolvimento do projeto segue rigorosamente o ciclo de **TDD (*Red -> Green -> Refactor*)**:
+O desenvolvimento das regras de negócio e componentes aplica **TDD (*Red -> Green -> Refactor*)**, com validação automatizada no **GitHub Actions** a cada *push* ou *Pull Request* na `main`:
 
-1. 🔴 **Red:** Escrita antecipada de testes unitários para utilitários (`src/utils`) e custom hooks (`src/hooks`).
-2. 🟢 **Green:** Implementação do código estritamente necessário para aprovar a suíte de testes.
-3. 🔵 **Refactor:** Otimização de performance e legibilidade mantendo 100% de passagem nos testes.
+1. 🔴 **Red:** Testes unitários escritos previamente para funções puras (`filterUsers.ts`, `pagination.ts`), cliente HTTP (`userService.ts`) e hooks (`useUsersQuery`, `useUserParams`, `useDebounce`).
+2. 🟢 **Green:** Implementação enxuta para atender aos contratos de entrada, saída e estados de borda (*loading*, *empty*, *error* e limites de página).
+3. 🔵 **Refactor & CI Gate:** Refatoração protegida pelas 17 suítes de testes e pelo pipeline em `.github/workflows/ci.yml` (`npm run lint` -> `npm test` -> `npm run build`).
 
 ---
 
